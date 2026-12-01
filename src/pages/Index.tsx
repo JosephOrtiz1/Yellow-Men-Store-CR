@@ -231,7 +231,7 @@ const Index = () => {
         highlightIndex={2}
         support="Rompe con lo cotidiano, deja que cada outfit hable por ti y marca la diferencia estés donde estés."
         ghost="ESTILO"
-        className="mt-10 md:mt-16"
+        className="mt-6 md:mt-10"
       />
 
       {/* Catálogo completo, después de los styles y destacados */}
