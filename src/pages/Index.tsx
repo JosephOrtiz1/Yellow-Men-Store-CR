@@ -230,7 +230,7 @@ const Index = () => {
         lines={["ARTÍCULOS ÚNICOS", "PARA PERSONAS", "ÚNICAS."]}
         highlightIndex={2}
         support="Rompe con lo cotidiano, deja que cada outfit hable por ti y marca la diferencia estés donde estés."
-        ghost="ESTILO"
+        ghost="ÚNICOS"
         className="mt-6 md:mt-10"
       />
 
