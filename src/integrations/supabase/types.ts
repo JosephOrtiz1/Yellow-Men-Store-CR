@@ -24,6 +24,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -61,7 +62,7 @@ export type Database = {
           contact_phone: string | null
           created_at: string
           id: string
-          items: Json
+          items: NonNullable<Json>
           payment_checkout_url: string | null
           payment_environment: string
           payment_method: string | null
@@ -82,6 +83,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string | null
           contact_address?: string | null
@@ -90,7 +92,7 @@ export type Database = {
           contact_phone?: string | null
           created_at?: string
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           payment_checkout_url?: string | null
           payment_environment?: string
           payment_method?: string | null
@@ -119,7 +121,7 @@ export type Database = {
           contact_phone?: string | null
           created_at?: string
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           payment_checkout_url?: string | null
           payment_environment?: string
           payment_method?: string | null
@@ -153,6 +155,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string | null
           created_at?: string
@@ -194,6 +197,7 @@ export type Database = {
           product_id: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           available?: boolean
           color_hex?: string | null
@@ -243,6 +247,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           available?: boolean
           category?: string
@@ -297,6 +302,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           created_at?: string
@@ -336,6 +342,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string

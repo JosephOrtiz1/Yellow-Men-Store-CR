@@ -29,6 +29,13 @@
       "when": 1794425032058,
       "tag": "0003_production_order_archive_and_receipt_security",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796164831429,
+      "tag": "0004_block_self_payment_approval",
+      "breakpoints": true
     }
   ]
 }
