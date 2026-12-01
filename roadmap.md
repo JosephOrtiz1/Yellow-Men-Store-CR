@@ -50,3 +50,7 @@
 # Productos aleatorios
 - [x] Ordenar la home y las categorías en orden aleatorio (ya no por fecha de publicación), con botón «Mezclar» para volver a mezclar.
 - [x] Verificado: mismo catálogo, orden distinto en cada carga y al mezclar (36 productos en home, 14 en Casual), sin errores de página.
+
+# Banner de manifiesto
+- [x] Intercalar un bloque tipográfico de marca entre los carruseles de estilos en móvil y antes del catálogo final, con frases propias de la tienda y la misma tipografía (Bebas Neue + Barlow).
+- [x] Verificado en móvil y PC: orden del feed, tipografías reales en pantalla, sin desbordamiento horizontal ni errores de página.

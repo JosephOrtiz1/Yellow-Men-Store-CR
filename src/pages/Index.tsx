@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { SupabaseProductCard } from "@/components/SupabaseProductCard";
 import { HeroSlider } from "@/components/HeroSlider";
+import { ManifestoBanner } from "@/components/ManifestoBanner";
 import { fetchSupabaseProducts, getFeaturedProducts, type SupabaseProductListItem } from "@/lib/supabaseProducts";
 import { STYLES } from "@/lib/catalog";
 import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
@@ -47,6 +48,32 @@ const Index = () => {
     }
     return map;
   }, [localProducts]);
+
+  // Carrusel de un style en móvil; se reutiliza para poder intercalar el manifiesto.
+  const mobileCarousel = (cat: (typeof STYLES)[number]) => {
+    const items = byCategory.get(cat.slug) || [];
+    if (items.length === 0) return null;
+    return (
+      <div key={cat.slug}>
+        <div className="flex items-baseline justify-between px-4 mb-4">
+          <h2 className="font-heading text-3xl tracking-wider">{cat.name.toUpperCase()}</h2>
+          <Link
+            to={`/category/${cat.slug}`}
+            className="font-body text-xs text-muted-foreground underline underline-offset-4 uppercase tracking-wider"
+          >
+            Ver todo
+          </Link>
+        </div>
+        <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory px-4 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {items.map((p) => (
+            <div key={`m-${p.id}`} className="w-44 flex-shrink-0 snap-start">
+              <SupabaseProductCard product={p} />
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  };
 
   return (
     <div className="min-h-screen">
@@ -102,30 +129,17 @@ const Index = () => {
                 </div>
               </div>
             )}
-            {categories.map((cat) => {
-              const items = byCategory.get(cat.slug) || [];
-              if (items.length === 0) return null;
-              return (
-                <div key={cat.slug}>
-                  <div className="flex items-baseline justify-between px-4 mb-4">
-                    <h2 className="font-heading text-3xl tracking-wider">{cat.name.toUpperCase()}</h2>
-                    <Link
-                      to={`/category/${cat.slug}`}
-                      className="font-body text-xs text-muted-foreground underline underline-offset-4 uppercase tracking-wider"
-                    >
-                      Ver todo
-                    </Link>
-                  </div>
-                  <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory px-4 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                    {items.map((p) => (
-                      <div key={`m-${p.id}`} className="w-44 flex-shrink-0 snap-start">
-                        <SupabaseProductCard product={p} />
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              );
-            })}
+            {categories.slice(0, 3).map((cat) => mobileCarousel(cat))}
+
+            <ManifestoBanner
+              eyebrow="Manifiesto"
+              lines={["NO SIGAS", "TENDENCIAS.", "CONSTRUYE TU", "PROPIO ESTILO."]}
+              highlightIndex={3}
+              support="Ropa masculina poco convencional, para quienes buscan algo más que vestir."
+              ghost="YMS"
+            />
+
+            {categories.slice(3).map((cat) => mobileCarousel(cat))}
 
           </>
         )}
@@ -210,6 +224,15 @@ const Index = () => {
           )}
         </div>
       </section>
+
+      <ManifestoBanner
+        eyebrow="Yellow Men Store"
+        lines={["ARTÍCULOS ÚNICOS", "PARA PERSONAS", "ÚNICAS."]}
+        highlightIndex={2}
+        support="Rompe con lo cotidiano, deja que cada outfit hable por ti y marca la diferencia estés donde estés."
+        ghost="ESTILO"
+        className="mt-10 md:mt-16"
+      />
 
       {/* Catálogo completo, después de los styles y destacados */}
       <section id="all-products" className="py-10 md:py-16 bg-background">
